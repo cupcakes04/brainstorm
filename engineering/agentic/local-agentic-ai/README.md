@@ -10,7 +10,39 @@ Running an uncensored AI model locally that can do agentic tasks, as a way to ex
 
 Link: https://github.com/AtomicBot-ai/Atomic-Chat (not opened or checked yet; "qen" is taken to mean Qwen)
 
-## Discussion
+## Where we are (first draft)
 
-- Filed under `engineering/agentic`: it is more about building software around a model than training one.
-- Intent: still to be discussed.
+The interest is mainly **local tool calling**. "Uncensored" is what sets the linked GitHub project apart, but is secondary here. Staying local also means data is not sent outside, which matters for privacy.
+
+The working picture: a stronger model does the hard design (which tools exist, the scripts, the environment), and a small local model uses them day to day as the glue.
+
+## Example: camera and actuator
+
+A camera looks, scripts move an arm or any other actuator (up, down, left, right), and the local agent decides which script to call. Any controllable and observable system with an input and an output would do.
+
+Loop: grab a frame, look, pick one tool, run it, keep a short text note of the state, drop the old image.
+
+## Model size and memory
+
+Rough figures from the conversation, **not benchmarked or checked**. Budget used as the example: 16 GB of VRAM.
+
+- About 8 GB: roughly an 8B model at 4-bit. Likely fine for simple tool calls, weak at long multi-step plans.
+- About 16 GB: roughly a 14B model for text, with room for context.
+- Images: a 9B vision-language model has worked in past trials.
+- Video: for about 30 seconds, only a 4B model fitted, as the KV cache took about half the memory.
+
+## Points raised
+
+- **Context rot and video memory:** treat each step as fresh and keep only the text note. One frame per decision often avoids video altogether. Fewer frames, lower resolution or a quantised KV cache also help.
+- **Safety:** treated as settled. Limits (maximum angle and speed, stop on timeout) are standard and a strong model can write them. They belong inside the scripts, not the prompt, and need the real hardware ranges, checked once by hand.
+- **Latency:** each look, think, act step may take a few seconds. Fast reactions need an ordinary control loop, with the agent only setting goals above it.
+
+## Open questions
+
+- What is the first real task for it?
+- How capable is a small local model at tool calling in practice?
+- What other kinds of media are worth handling?
+
+## Parked
+
+- VLA (vision-language-action) models: to understand later, as a separate topic.

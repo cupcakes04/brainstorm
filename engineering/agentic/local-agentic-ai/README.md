@@ -42,3 +42,15 @@ Rough figures from the conversation, **not benchmarked or checked**. Budget used
 - What is the first real task for it?
 - How capable is a small local model at tool calling in practice?
 - What other kinds of media are worth handling?
+
+## Tool calling: a quick search (24 December 2026)
+
+Web summaries, not tested here.
+
+- Qwen3.5-9B is a common pick for 8 to 16 GB. Qwen's own figures, as [reported here](https://vdf.ai/blog/best-local-llm-for-agents-tool-calling/): 66.1 on BFCL-V4 (function calling) and 79.1 on TAU2-Bench (multi-step tasks). Vendor figures, so treat with care.
+- Qwen3.5-4B is reported close on TAU2-Bench (79.9) but lower on BFCL-V4 (50.3), [same publisher](https://vdf.ai/blog/best-small-language-models/).
+- Reading: usable for a small set of clear tools, but expect some wrong calls. Test it on the real tools.
+
+## Latency: local versus online
+
+Local removes the network round trip, but is not automatically much faster: a large online service may generate faster than one home card. A small model making a short tool call should still take around a second or so (estimate, not measured), longer with images.

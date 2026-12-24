@@ -80,4 +80,16 @@ Robot foundation models: one pretrained model taking over many tasks, much as SA
 
 ## Where VLA is heading
 
-World-action models (also called world-language-action) predict what the camera will see next along with the actions, where a plain VLA outputs only actions. GR00T 2 is one. V-JEPA 2 is a related world model (see the inbox note).
+World-action models (also called world-language-action) predict what the camera will see next along with the actions, where a plain VLA outputs only actions. GR00T 2 is one. [V-JEPA 2](../v-jepa/) is a related world model.
+
+## If picking this up again
+
+**Practical** (first step)
+- Fine-tune SmolVLA on an SO-101 for one pick-and-place task, as the baseline
+
+**Open questions**
+- Can a model drive an arm it has never seen, with no new demonstrations?
+- Which gives the better cost for the planner: a learned world model, known kinematics, or both?
+
+**Experiment**
+- Add an MPPI layer with obstacle and joint limit costs on the baseline. Compare using the VLA output as the MPPI mean against using it as a soft cost. Needs 3D perception of obstacles, for example a depth camera

@@ -12,7 +12,7 @@ Link: https://github.com/AtomicBot-ai/Atomic-Chat (not opened or checked yet; "q
 
 ## Where we are (first draft)
 
-The interest is mainly **local tool calling**. "Uncensored" is what sets the linked GitHub project apart, but is secondary here. Staying local also means data is not sent outside, which matters for privacy.
+The interest is mainly **local tool calling**. "Uncensored" is what sets the linked GitHub project apart, but is secondary here and has [its own folder](../uncensored/). Staying local also means data is not sent outside, which matters for privacy.
 
 The working picture: a stronger model does the hard design (which tools exist, the scripts, the environment), and a small local model uses them day to day as the glue.
 
@@ -42,7 +42,3 @@ Rough figures from the conversation, **not benchmarked or checked**. Budget used
 - What is the first real task for it?
 - How capable is a small local model at tool calling in practice?
 - What other kinds of media are worth handling?
-
-## Parked
-
-- VLA (vision-language-action) models: to understand later, as a separate topic.

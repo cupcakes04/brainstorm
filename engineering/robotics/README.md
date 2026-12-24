@@ -3,5 +3,5 @@
 Robots, arms and mobile platforms.
 
 <!-- index:start -->
-Nothing here yet.
+- [vla](vla/): Models that take camera images and language and output robot actions.
 <!-- index:end -->

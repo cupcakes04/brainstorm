@@ -78,3 +78,15 @@ The small local model handles routine calls. When a call fails or it is unsure, 
 ## Status
 
 Closed for now (24 December 2026). Left open: the pass bar and a first real task.
+
+## An example: Atomic Chat
+
+A starting example, not a perfect one or a settled choice: [Atomic Chat](https://github.com/AtomicBot-ai/Atomic-Chat). Based on a read of its GitHub page, not installed or tested.
+
+- A local app and inference engine for running open-weight models, aimed at agents.
+- Serves an OpenAI-compatible API on the machine (`http://localhost:1337/v1`), so agent tools can point at it. It can be opened to a local network.
+- Handles text, vision, image, video and audio models, including Qwen.
+- Several engines, including llama.cpp and vLLM. Its TurboQuant option is said to shrink the KV cache by up to about 4.3 times, relevant to the video memory problem.
+- Connects MCP servers for tools. It also offers cloud providers, so check settings where nothing may leave the machine.
+- Runs on Windows, Linux and macOS.
+- The part of the page read does not mention uncensored models.

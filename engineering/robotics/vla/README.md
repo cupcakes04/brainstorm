@@ -77,3 +77,7 @@ Robot foundation models: one pretrained model taking over many tasks, much as SA
 - **[GR00T 2](https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf)** (NVIDIA, 2026-11-09): a world-action model that predicts future frames and actions together. On 50 new dexterous tasks: 40% zero-shot, 95% after five demonstrations (tasks were chosen as ones it learns easily)
 - **Skild S1** (Skild AI, August 2026): meant for any robot body; learns a task from one video, without fine-tuning
 - Also in the running: π0.7 (Physical Intelligence), Gemini Robotics 2 (Google DeepMind), GEN-1.5 (Generalist)
+
+## Where VLA is heading
+
+World-action models (also called world-language-action) predict what the camera will see next along with the actions, where a plain VLA outputs only actions. GR00T 2 is one. V-JEPA 2 is a related world model (see the inbox note).

@@ -69,3 +69,11 @@ Idea: the VLA proposes an action chunk, MPPI refines it. This has largely been t
 - Safety filters (control barrier functions) are another route, e.g. [noise-space correction](https://arxiv.org/html/2612.03665)
 
 On a position-servo arm such as the SO-101, a known model mostly means kinematics, joint limits and speed limits. Obstacles still need 3D perception, for example from a depth camera.
+
+## Frontier for now (as of 2026-12-24)
+
+Robot foundation models: one pretrained model taking over many tasks, much as SAM 3 does in vision. Figures below are the makers' own claims.
+
+- **[GR00T 2](https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf)** (NVIDIA, 2026-11-09): a world-action model that predicts future frames and actions together. On 50 new dexterous tasks: 40% zero-shot, 95% after five demonstrations (tasks were chosen as ones it learns easily)
+- **Skild S1** (Skild AI, August 2026): meant for any robot body; learns a task from one video, without fine-tuning
+- Also in the running: π0.7 (Physical Intelligence), Gemini Robotics 2 (Google DeepMind), GEN-1.5 (Generalist)

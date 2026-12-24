@@ -57,3 +57,15 @@ Open question: can a model drive an arm it has never seen, with no new demonstra
 - Gripper-pose output plus inverse kinematics (from the URDF) covers part of this, within what the arm can reach
 - Related work: [LAP](https://arxiv.org/abs/2602.10556), [morphology embedding](https://arxiv.org/abs/2603.00182)
 - Still unclear: how well depth and 3D position are judged from camera images
+
+## VLA with MPPI (notes from 2026-12-24, quick searches, papers only partly read)
+
+Idea: the VLA proposes an action chunk, MPPI refines it. This has largely been tried.
+
+- [PiJEPA](https://arxiv.org/abs/2603.25981): navigation; an Octo policy warm-starts MPPI over a learned JEPA world model
+- [FlowMPC](https://arxiv.org/html/2606.16286): manipulation; a flow matching policy proposes, a world model and MPPI refine; reports gains over the policy alone
+- [OmniGuide](https://arxiv.org/pdf/2603.10052): steers the VLA while it generates actions. Its comparison method (MPPI and a second optimiser with collision and joint limit costs, applied after the VLA) struggles when the VLA's proposal is badly unsafe
+- [ProxPI](https://arxiv.org/pdf/2609.00941): warns against making the policy output the MPPI mean; keeps MPPI's own mean and adds a soft cost towards the policy
+- Safety filters (control barrier functions) are another route, e.g. [noise-space correction](https://arxiv.org/html/2612.03665)
+
+On a position-servo arm such as the SO-101, a known model mostly means kinematics, joint limits and speed limits. Obstacles still need 3D perception, for example from a depth camera.

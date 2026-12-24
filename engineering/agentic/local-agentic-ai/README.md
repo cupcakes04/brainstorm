@@ -54,3 +54,19 @@ Web summaries, not tested here.
 ## Latency: local versus online
 
 Local removes the network round trip, but is not automatically much faster: a large online service may generate faster than one home card. A small model making a short tool call should still take around a second or so (estimate, not measured), longer with images.
+
+## Tool calling: how to approach it
+
+- The exciting part: it is a closed loop. A strong model can write the test cases, run them on small models and report where they break, so the internals need not be understood in detail.
+- Assumption: the tools are decoupled and modular (about 90% well designed), so the question is how low the model can go.
+- Choices to weigh: model size, quantisation (16, 8 or 4-bit) and kind of media. Rules of thumb, not checked: 8-bit loses little, 4-bit is usually fine, and forcing output to match a schema helps very small models.
+- Not black and white: look for the sweet spot. What counts as good enough (say 9 in 10, or nearly always) is still to be decided.
+- Local is not chosen for speed. It suits privacy and sites with no outside connection, for example a server inside a facility over Ethernet.
+
+## Watch out: stale model names
+
+Strong models may suggest an older small model (say Gemma 3) without noticing a newer one is out (Gemma 4). When choosing, ask them to search for the latest releases first. Raising this is up to me.
+
+## Idea (suggested by the assistant)
+
+Keep the test cases, so a newer model can be run against the same ones and compared.

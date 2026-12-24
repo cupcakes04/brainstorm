@@ -70,3 +70,11 @@ Strong models may suggest an older small model (say Gemma 3) without noticing a 
 ## Idea (suggested by the assistant)
 
 Keep the test cases, so a newer model can be run against the same ones and compared.
+
+## Cascade (suggested by the assistant, taken up)
+
+The small local model handles routine calls. When a call fails or it is unsure, the problem goes up to a stronger model, which at a site with no outside connection would be a bigger model on a local server. Cheap and private most of the time, stronger only when needed, much like a supervisor in a control hierarchy. How the small model knows it is unsure is not yet discussed: failed calls are easy to catch, wrong-but-successful ones are not.
+
+## Status
+
+Closed for now (24 December 2026). Left open: the pass bar and a first real task.

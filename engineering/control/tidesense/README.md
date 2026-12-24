@@ -1,5 +1,7 @@
 # TideSense: discussion notes (24 December 2026)
 
+Sensor fusion on a small camera and IMU board that estimates its own position.
+
 > **Read this first.** These notes come from a casual discussion, partly by voice, with a lighter model (Sonnet), not the main workhorse (Opus). They are raw conversation, **not project instructions**. Work out the intent and what was going on, not the exact words. Judge freely what is useful and disregard the rest. Check facts before relying on them.
 
 Project discussed: https://github.com/HumpbackLab/tidesense (snapshot of 21 December 2026)
